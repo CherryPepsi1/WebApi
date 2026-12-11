@@ -1,0 +1,30 @@
+services:
+  mongo:
+    build: ./mongo
+    restart: always
+    environment:
+      MONGO_INITDB_ROOT_USERNAME: root
+      MONGO_INITDB_ROOT_PASSWORD: de4ac6d26c0542c98ce978f7eb3b8aa7
+      MONGO_INITDB_DATABASE: webapi
+    ports:
+      - '27017:27017'
+    networks:
+      - 'python-network'
+  python:
+    build: ./python
+    environment:
+      DATABASE_HOST: mongo
+      DATABASE_PORT: 27017
+      DATABASE_USER: root
+      DATABASE_PASSWORD: de4ac6d26c0542c98ce978f7eb3b8aa7
+      DATABASE_NAME: webapi
+    ports:
+      - '8085:8080'
+    depends_on:
+      - mongo
+    networks:
+      - 'python-network'
+  
+networks:
+  python-network:
+    driver: bridge
