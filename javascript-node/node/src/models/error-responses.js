@@ -9,37 +9,33 @@ class ErrorResponse {
   }
 }
 
-const BadRequest = new ErrorResponse(ReasonPhrases.BAD_REQUEST);
-const NotFound = new ErrorResponse(ReasonPhrases.NOT_FOUND);
-const InternalServerError = new ErrorResponse(ReasonPhrases.INTERNAL_SERVER_ERROR);
-
 const sendBadRequest = (res, message) => {
   if (message == null) {
     res.status(StatusCodes.BAD_REQUEST)
-      .json(BadRequest);
+      .json(new ErrorResponse(ReasonPhrases.BAD_REQUEST));
   } else {
     res.status(StatusCodes.BAD_REQUEST)
-      .json(new ErrorResponse(BadRequest.error, message));
+      .json(new ErrorResponse(ReasonPhrases.BAD_REQUEST, message));
   }
 }
 
 const sendNotFound = (res, message) => {
   if (message == null) {
     res.status(StatusCodes.NOT_FOUND)
-      .json(NotFound);
+      .json(new ErrorResponse(ReasonPhrases.NOT_FOUND));
   } else {
     res.status(StatusCodes.NOT_FOUND)
-      .json(new ErrorResponse(NotFound.error, message));
+      .json(new ErrorResponse(ReasonPhrases.NOT_FOUND, message));
   }
 }
 
 const sendInternalServerError = (res, message) => {
   if (message == null) {
     res.status(StatusCodes.INTERNAL_SERVER_ERROR)
-      .json(InternalServerError);
+      .json(new ErrorResponse(ReasonPhrases.INTERNAL_SERVER_ERROR));
   } else {
     res.status(StatusCodes.INTERNAL_SERVER_ERROR)
-      .json(new ErrorResponse(InternalServerError.error, message));
+      .json(new ErrorResponse(ReasonPhrases.INTERNAL_SERVER_ERROR, message));
   }
 }
 

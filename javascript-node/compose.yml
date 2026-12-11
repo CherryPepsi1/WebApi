@@ -9,7 +9,7 @@ services:
     ports:
       - '5432:5432'
     networks:
-      - 'node-network'
+      - 'javascript-network'
   node:
     build: ./node
     environment:
@@ -23,8 +23,8 @@ services:
     depends_on:
       - postgres
     networks:
-      - 'node-network'
+      - 'javascript-network'
   
 networks:
-  node-network:
+  javascript-network:
     driver: bridge

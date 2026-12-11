@@ -43,10 +43,12 @@ const getUser = async (id) => {
 }
 
 const createUser = async (user) => {
-  if (user?.name == null) {
-    throw new TypeError('Name cannot be null');
+  if (user == null) {
+    throw new TypeError('User is missing');
+  } else if (user.name == null || typeof user.name !== 'string') {
+    throw new TypeError('Name must be a string');
   } else {
-    var ageInt = parseInt(user?.age);
+    var ageInt = parseInt(user.age);
     if (!Number.isInteger(ageInt) || ageInt < 0) {
       throw new TypeError('Age must be an integer greater than or equal to 0');
     }
@@ -66,10 +68,12 @@ const updateUser = async (id, user) => {
   var idInt = parseInt(id);
   if (!Number.isInteger(idInt)) {
     throw new TypeError('Id must be an integer');
-  } else if (user?.name == null) {
-    throw new TypeError('Name cannot be null');
+  } else if (user == null) {
+    throw new TypeError('User is missing');
+  } else if (user.name == null || typeof user.name !== 'string') {
+    throw new TypeError('Name must be a string');
   } else {
-    var ageInt = parseInt(user?.age);
+    var ageInt = parseInt(user.age);
     if (!Number.isInteger(ageInt) || ageInt < 0) {
       throw new TypeError('Age must be an integer greater than or equal to 0');
     }

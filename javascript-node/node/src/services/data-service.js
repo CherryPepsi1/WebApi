@@ -25,10 +25,8 @@ const finalize = async () => {
   try {
     console.log('Closing datbase connection');
     await client.end();
-    return true;
   } catch (err) {
     console.error('Failed to close database connection: ', err);
-    return false;
   }
 }
 
